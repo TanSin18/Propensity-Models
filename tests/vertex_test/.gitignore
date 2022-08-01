@@ -1,0 +1,4 @@
+*.json
+*.csv
+data_create_for_predict.ipynb
+pipeline_test.ipynb
