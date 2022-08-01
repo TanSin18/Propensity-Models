@@ -1,10 +1,5 @@
 
-A task utility and argument parser to initiate Propensity model training and hyperparameter tuning.
 
-https://github.bedbath.com/Advanced-Analytics/propensity_training_pipeline
-
-Author: Simeon Thomas
-"""
 
 from proptrainer import model
 import argparse
