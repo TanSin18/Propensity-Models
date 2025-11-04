@@ -12,29 +12,29 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM python:3.7.13-slim
+FROM python:3.11-slim
 
-LABEL version="v0.1"
+LABEL version="v0.2"
 LABEL image-desc="A docker image to train a Propensity model via XGBoost in Vertex AI"
 LABEL maintainer="Simeon Thomas"
 LABEL maintainer-email="simeon.thomas@bedbath.com"
 LABEL org.opencontainers.image.source="https://github.bedbath.com/Advanced-Analytics/propensity_training"
 LABEL com.bedbath.github.advanced-analytics.ci-build="https://github.bedbath.com/Advanced-Analytics/propensity_training"
-LABEL com.bedbath.github.advanced-analytics.releasenotes="version 0.1\nThis image has a Python entrypoint that takes CLI arguments for segment to train and BQ table name (data source)."
+LABEL com.bedbath.github.advanced-analytics.releasenotes="version 0.2\nRefactored codebase with modern dependencies, improved error handling, type hints, and centralized configuration."
 
 # to show print statements and logs to display in Knative logs
 ENV PYTHONUNBUFFERED True
 
 # copy package installer
 WORKDIR /
-COPY ./src/dist/prop_trainer-0.1-py3-none-any.whl ./
+COPY ./src/dist/prop_trainer-0.2-py3-none-any.whl ./
 
 # make RUN commands use `bash --login`
 SHELL ["/bin/bash", "--login", "-c"]
 
 # install package
-# RUN pip install --upgrade pip
-RUN pip install ./prop_trainer-0.1-py3-none-any.whl
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir ./prop_trainer-0.2-py3-none-any.whl
 
 # execute training script
 ENTRYPOINT ["python", "-m", "proptrainer.train"]
